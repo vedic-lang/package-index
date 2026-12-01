@@ -23,7 +23,10 @@ def entries(ref):
         if (not NAME.fullmatch(name) or re.fullmatch(r"con|prn|aux|nul|(?:com|lpt)[1-9]", name)
                 or path != f"packages/{name}.toml" or not meta.startswith("100644 blob ")):
             raise ValueError(f"Invalid index file {path}")
-        doc = tomllib.loads(git("show", f"{ref}:{path}").decode())
+        body = git("show", f"{ref}:{path}")
+        if len(body) > 1024 * 1024:
+            raise ValueError(f"Index file exceeds the v1 limit of 1 MiB: {path}")
+        doc = tomllib.loads(body.decode())
         repo = doc.get("repository", "")
         if (not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9._-]+", repo)
                 or repo.split("/")[1] in {".", ".."} or repo.endswith(".git")):

@@ -2,6 +2,12 @@
 
 Install a registered library by its short name, for example `vedic install ganita`. The CLI reads the index from this repository's `main` branch. Each stable version identifies one exact Git commit in a public GitHub repository. Projects record their versions in `vedic.toml`.
 
+## Static package API
+
+Fetch a package's metadata at `https://vedic-lang.github.io/package-index/v1/packages/<name>.toml`. Each TOML document has a `repository` string and a `[releases]` table mapping exact versions to approved Git commits. An unknown package returns HTTP 404. Clients still fetch library source by its listed commit.
+
+GitHub Pages publishes these files from the reviewed `packages/` directory on `main`. The repository's Pages source must be set to GitHub Actions. Older CLIs continue to read that directory through Git. Run `python scripts/build_api.py site` to build a local preview.
+
 ## Publish a library
 
 1. Give your Vedic library a lowercase name starting with a letter. Use letters, digits and hyphens, up to 64 characters. Choose a portable name such as `ganita` (Windows device names such as `con` are reserved).

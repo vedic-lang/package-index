@@ -19,3 +19,7 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha }}
           GIT_TERMINAL_PROMPT: "0"
         run: python scripts/validate.py "$BASE"
+      - name: Build the static API preview
+        run: |
+          python scripts/build_api.py site
+          diff -r packages site/v1/packages
